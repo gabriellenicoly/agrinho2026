@@ -1,1 +1,67 @@
-s
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo das Abóboras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0e68a;
+            text-align: center;
+        }
+        .slider {
+            margin: 20px;
+        }
+        #resultado {
+            margin-top: 30px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jogo das Abóboras</h1>
+    <p>Ajuste as configurações para cultivar suas abóboras!</p>
+    
+    <div class="slider">
+        <label for="temperatura">Temperatura (°C): <span id="tempValor">20</span></label>
+        <input type="range" id="temperatura" min="10" max="40" value="20" oninput="atualizaValor('tempValor', this.value)">
+    </div>
+    
+    <div class="slider">
+        <label for="umidadeAr">Umidade do Ar (%): <span id="umidadeArValor">50</span></label>
+        <input type="range" id="umidadeAr" min="0" max="100" value="50" oninput="atualizaValor('umidadeArValor', this.value)">
+    </div>
+    
+    <div class="slider">
+        <label for="umidadeSolo">Umidade do Solo (%): <span id="umidadeSoloValor">30</span></label>
+        <input type="range" id="umidadeSolo" min="0" max="100" value="30" oninput="atualizaValor('umidadeSoloValor', this.value)">
+    </div>
+    
+    <button onclick="calcularResultados()">Ver Resultados</button>
+    
+    <div id="resultado"></div>
+
+    <script>
+        function atualizaValor(spanId, valor) {
+            document.getElementById(spanId).innerText = valor;
+        }
+
+        function calcularResultados() {
+            const temperatura = parseInt(document.getElementById('temperatura').value);
+            const umidadeAr = parseInt(document.getElementById('umidadeAr').value);
+            const umidadeSolo = parseInt(document.getElementById('umidadeSolo').value);
+            
+            let resultado = "Resultado do Cultivo: ";
+
+            if (temperatura >= 15 && temperatura <= 30 && umidadeAr >= 40 && umidadeSolo >= 20) {
+                resultado += "Sucesso! Suas abóboras cresceram bem.";
+            } else {
+                resultado += "Cuidado! Ajuste as condições para melhorar o cultivo.";
+            }
+
+            document.getElementById('resultado').innerText = resultado;
+        }
+    </script>
+</body>
+</html>

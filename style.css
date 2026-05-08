@@ -1,0 +1,50 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0e68a;
+    color: #5b4d2a;
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    margin-top: 20px;
+}
+
+p {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.slider {
+    margin: 20px;
+}
+
+input[type="range"] {
+    width: 300px;
+}
+
+button {
+    background-color: #4CAF50; /* Verde */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+button:hover {
+    background-color: #45a049; /* Verde escuro */
+}
+
+#resultado {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#crescimento {
+    margin-top: 20px;
+    font-size: 28px;
+}
+<link rel="stylesheet" href="style.css">
